@@ -1,2 +1,33 @@
 # tts-desktop-app
-Create repository
+Create repositoryname: Build TTS Desktop EXE
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: "3.11"
+
+    - name: Install dependencies
+      run: |
+        pip install -r requirements.txt
+        pip install pyinstaller
+
+    - name: Build exe
+      run: pyinstaller --onefile --noconsole tts_desktop.py
+
+    - name: Upload artifact
+      uses: actions/upload-artifact@v3
+      with:
+        name: tts_desktop_exe
+        path: dist/tts_desktop.exe
